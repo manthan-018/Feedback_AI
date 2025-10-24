@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Results</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family:Arial,Helvetica,sans-serif;
+            background:linear-gradient(135deg,#667eea,#764ba2);
+            min-height:100vh; display:flex; align-items:center; justify-content:center;
+            padding:20px;
+        }
+        .box {
+            background:#fff; padding:30px; border-radius:12px;
+            box-shadow:0 10px 30px rgba(0,0,0,.15); width:100%; max-width:480px;
+        }
+        h1 { text-align:center; margin-bottom:20px; color:#333; }
+        .nav { text-align:center; margin-bottom:20px; }
+        .nav a { color:#667eea; text-decoration:none; margin:0 10px; }
+        .nav a:hover { text-decoration:underline; }
+        .result {
+            padding:20px; border-radius:8px; margin:20px 0; text-align:center;
+            font-size:18px; font-weight:bold;
+        }
+        .positive { background:#d4edda; color:#155724; }
+        .negative { background:#f8d7da; color:#721c24; }
+        .neutral { background:#fff3cd; color:#856404; }
+        .buttons { display:flex; gap:10px; flex-wrap:wrap; }
+        button, .btn {
+            flex:1; padding:12px; background:#667eea; color:#fff;
+            border:none; border-radius:6px; text-decoration:none;
+            font-size:16px; cursor:pointer; text-align:center;
+        }
+        button:hover, .btn:hover { background:#5a67d8; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <div class="nav">
+        <a href="/submit">📝 Feedback</a> |
+        <a href="/youtube">🎥 YouTube</a> |
+        <a href="/dashboard">📊 Dashboard</a>
+    </div>
+
+    <h1>✅ Analysis Complete!</h1>
+
+    <div class="result {{ sentiment }}">
+        <div>Sentiment: {{ sentiment | capitalize }}</div>
+        <div>Confidence: {{ (score * 100) | round(1) }}%</div>
+        <div>{{ message }}</div>
+    </div>
+
+    <div class="buttons">
+        <a href="/submit" class="btn">📝 New Feedback</a>
+        <a href="/dashboard" class="btn">📊 View Dashboard</a>
+    </div>
+</div>
+</body>
+</html>

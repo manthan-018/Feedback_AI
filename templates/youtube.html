@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyze YouTube Comments</title>
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family:Arial,Helvetica,sans-serif;
+            background:linear-gradient(135deg,#667eea,#764ba2);
+            min-height:100vh; display:flex; align-items:center; justify-content:center;
+            padding:20px;
+        }
+        .box {
+            background:#fff; padding:30px; border-radius:12px;
+            box-shadow:0 10px 30px rgba(0,0,0,.15); width:100%; max-width:480px;
+        }
+        h1 { text-align:center; margin-bottom:20px; color:#333; }
+        .nav { text-align:center; margin-bottom:20px; }
+        .nav a { color:#667eea; text-decoration:none; margin:0 10px; }
+        .nav a:hover { text-decoration:underline; }
+        label { display:block; margin:12px 0 6px; font-weight:600; }
+        input[type=text] {
+            width:100%; padding:10px; border:2px solid #ddd; border-radius:6px;
+            font-size:15px;
+        }
+        button {
+            margin-top:20px; width:100%; padding:12px;
+            background:#ff0000; color:#fff; border:none; border-radius:6px;
+            font-size:16px; cursor:pointer;
+        }
+        button:hover { background:#cc0000; }
+        .error {
+            margin-top:15px; padding:12px; border-radius:6px;
+            background:#f8d7da; color:#721c24; text-align:center;
+        }
+        .example {
+            background:#f8f9fa; padding:10px; border-radius:6px;
+            margin-top:10px; font-size:14px; color:#666;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <div class="nav">
+        <a href="/submit">📝 Feedback</a> |
+        <a href="/youtube">🎥 YouTube</a> |
+        <a href="/dashboard">📊 Dashboard</a>
+    </div>
+
+    <h1>🎥 Analyze YouTube Comments</h1>
+
+    {% if error %}
+        <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST" action="/youtube_results">
+        <label for="video_url">YouTube Video URL or ID</label>
+        <input type="text" id="video_url" name="video_url" required
+               placeholder="https://www.youtube.com/watch?v=dQw4w9WgXcQ">
+        <div class="example">
+            Examples: <br>
+            • https://www.youtube.com/watch?v=dQw4w9WgXcQ <br>
+            • dQw4w9WgXcQ (just the ID)
+        </div>
+
+        <button type="submit">🔍 Analyze Comments</button>
+    </form>
+</div>
+</body>
+</html>
